@@ -1,20 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-const action = site.forms.contact;
 ---
 <Base title="Contact Erin">
   <article class="entry">
     <h1 class="entry-title">Contact Erin</h1>
     <div class="entry-content">
-      <p>Thanks for wanting to connect! You can drop a note through here and it will get to her.</p>
-      <form class="contact-form" method="post" action={action || undefined} data-pending={action ? undefined : 'true'}>
-        <input type="hidden" name="_subject" value="Message from erinfletcher.com" />
-        <p><label for="c-name">Name <span class="req">(required)</span></label><input id="c-name" name="name" required /></p>
-        <p><label for="c-email">Email <span class="req">(required)</span></label><input id="c-email" name="email" type="email" required /></p>
-        <p><label for="c-message">Message <span class="req">(required)</span></label><textarea id="c-message" name="message" rows="10" required></textarea></p>
-        <p><button type="submit">Submit</button></p>
-      </form>
+      <p>Thanks for wanting to connect! You can reach her on Instagram at <a href={site.instagram.url}>@{site.instagram.handle}</a>.</p>
     </div>
   </article>
 </Base>

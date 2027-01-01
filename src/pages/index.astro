@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
 import InstagramIcon from '../components/InstagramIcon.astro';
 import site from '../data/site.json';
 import instagram from '../data/instagram.json';
@@ -19,11 +18,9 @@ const ig = instagram.posts.slice(0, 6);
     <div class="welcome-text">
       <h1>Welcome</h1>
       <p>I’m so glad you are here. This is a place to find words of encouragement and support, especially in navigating through adoption and cultural identity, grief, parenting, and following God. I am a wife and mom to five children, passionate about sharing life with a perspective of hope.</p>
-      <p>Whether you stay a while or briefly scroll around, I hope we can connect somehow if any of those topics are on your heart too. Join the newsletter, find me on Instagram, or just drop me an email – it’s always so special to find another on the journey.</p>
+      <p>Whether you stay a while or briefly scroll around, I hope we can connect somehow if any of those topics are on your heart too. Find me on Instagram – it’s always so special to find another on the journey.</p>
     </div>
   </section>
-
-  <NewsletterForm />
 
   {ig.length > 0 ? (
     <section class="ig-feed">

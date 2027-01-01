@@ -17,7 +17,7 @@ Then open http://localhost:4321.
 |---|---|
 | Blog posts | `src/posts/` — one Markdown file per post, named `YYYY-MM-DD-slug.md` |
 | Home, About, Speaking, Contact | `src/pages/*.astro` |
-| Menu, Instagram link, form addresses, newsletter blurb, photos | `src/data/site.json` |
+| Menu, Instagram link, photos | `src/data/site.json` |
 | Photos | `public/images/` |
 | Colors and fonts | `src/styles/site.css` |
 | Instagram posts (later) | `src/data/instagram.json` |
@@ -40,10 +40,6 @@ Push to `main` and it's live in about a minute. If two posts share a date, add `
 ### Photos
 
 `public/images/` holds copies taken from the current site for the preview. To replace them with the full-size originals, run `.\scripts\fetch-images.ps1` (Windows) or `sh scripts/fetch-images.sh` while the old site is still up.
-
-## Forms
-
-GitHub Pages can't receive form posts, so the Contact, Speaking and newsletter forms need a form service. Put each form's endpoint URL in `forms` in `src/data/site.json` (for example a free Formspree form). Until then the forms show but say they aren't connected yet.
 
 ## Instagram feed (later)
 

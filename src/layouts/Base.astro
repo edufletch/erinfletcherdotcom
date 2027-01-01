@@ -10,8 +10,6 @@ import '../styles/site.css';
 import site from '../data/site.json';
 import { getPosts, getArchives, url } from '../lib/util.js';
 import Sidebar from '../components/Sidebar.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
-import PendingForms from '../components/PendingForms.astro';
 import InstagramIcon from '../components/InstagramIcon.astro';
 
 const { title, description = site.description, sidebar = true, image } = Astro.props;
@@ -58,13 +56,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://erinfletche
       <div class="footer-widgets">
         <div class="col">
           <section class="widget">
-            <h3 class="widget-title">- Search -</h3>
-            <form action={url('/search/')} method="get" role="search">
-              <label class="sr-only" for="foot-search">Search for:</label>
-              <input id="foot-search" type="search" name="q" placeholder="Search …" />
-            </form>
-          </section>
-          <section class="widget">
             <h3 class="widget-title">- Navigation -</h3>
             <ul class="link-list">
               {site.nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
@@ -87,11 +78,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://erinfletche
         </div>
         <div class="col">
           <section class="widget">
-            <NewsletterForm dark />
-          </section>
-          <section class="widget">
-            <h3 class="widget-title">- The Newsletter: A Review for You -</h3>
-            <p>{site.newsletterBlurb}</p>
+            <h3 class="widget-title">- Instagram -</h3>
+            <p><a href={site.instagram.url}>@{site.instagram.handle}</a></p>
           </section>
         </div>
       </div>
@@ -103,6 +91,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://erinfletche
         <p class="copyright">© {new Date().getFullYear()} {site.title}</p>
       </footer>
     </div>
-    <PendingForms />
   </body>
 </html>

@@ -2,29 +2,57 @@
   "title": "Erin Fletcher",
   "description": "Words of encouragement and support in adoption and cultural identity, grief, parenting, and following God.",
   "nav": [
-    { "label": "Home", "href": "/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Writing", "href": "/blog/" },
-    { "label": "Speaking", "href": "/speaking/" },
-    { "label": "Contact", "href": "/contact/" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Writing",
+      "href": "/blog/"
+    },
+    {
+      "label": "Speaking",
+      "href": "/speaking/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
   ],
   "instagram": {
     "handle": "erinfletcherwriting",
     "url": "https://www.instagram.com/erinfletcherwriting"
   },
-  "forms": {
-    "_note": "Paste the form service's endpoint URL here (for example a Formspree form URL). While empty, the forms show but can't be sent.",
-    "contact": "",
-    "speaking": "",
-    "newsletter": ""
-  },
-  "newsletterBlurb": "The newsletter is a monthly or seasonal collection of bits of life rounded up in one fun spot – a recipe actually made, a family rhythm that’s working, something recently read or watched, a reflection prompt, and a recap of links and topics from the month.",
   "images": {
     "_note": "Files live in public/images. 'original' is where each one lives on the old WordPress site; scripts/fetch-images downloads them.",
-    "home": { "file": "home-portrait.jpg", "alt": "Erin Fletcher smiling", "original": "https://erinfletcher.com/wp-content/uploads/2022/07/newborn-199_original-1.jpg" },
-    "about": { "file": "about-portrait.jpg", "alt": "Erin Fletcher outdoors", "original": "https://erinfletcher.com/wp-content/uploads/2022/07/nuok0278-e1659117481260.jpeg" },
-    "resources": { "file": "resources.jpg", "alt": "Clouds over a lake shore", "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5166.jpg" },
-    "printables": { "file": "printables.jpg", "alt": "Mountain view with pine trees", "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5136.jpg" },
-    "topPosts": { "file": "top-posts.jpg", "alt": "Pine trees at sunset", "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5176-1.jpg" }
+    "home": {
+      "file": "home-portrait.jpg",
+      "alt": "Erin Fletcher smiling",
+      "original": "https://erinfletcher.com/wp-content/uploads/2022/07/newborn-199_original-1.jpg"
+    },
+    "about": {
+      "file": "about-portrait.jpg",
+      "alt": "Erin Fletcher outdoors",
+      "original": "https://erinfletcher.com/wp-content/uploads/2022/07/nuok0278-e1659117481260.jpeg"
+    },
+    "resources": {
+      "file": "resources.jpg",
+      "alt": "Clouds over a lake shore",
+      "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5166.jpg"
+    },
+    "printables": {
+      "file": "printables.jpg",
+      "alt": "Mountain view with pine trees",
+      "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5136.jpg"
+    },
+    "topPosts": {
+      "file": "top-posts.jpg",
+      "alt": "Pine trees at sunset",
+      "original": "https://erinfletcher.com/wp-content/uploads/2022/08/img_5176-1.jpg"
+    }
   }
 }

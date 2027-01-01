@@ -1,15 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-const action = site.forms.speaking;
-const fields = [
-  ['name', 'Name', true, 'text'],
-  ['organization', 'Church/Organization', true, 'text'],
-  ['phone', 'Phone Number', true, 'tel'],
-  ['email', 'Email', true, 'email'],
-  ['website', 'Website', false, 'url'],
-  ['location', 'Location', true, 'text'],
-];
 ---
 <Base title="Speaking">
   <article class="entry">
@@ -20,20 +11,7 @@ const fields = [
       <hr />
       <h2>Event Inquiries</h2>
       <p>Thank you for considering Erin for speaking at your event! She is honored by your interest. Please mention if you have a topic in mind that would serve your guests – previous speaking has included adoption basics, cross-cultural families, scripture teaching, adoptee insider info, and more.</p>
-      <form class="contact-form" method="post" action={action || undefined} data-pending={action ? undefined : 'true'}>
-        <input type="hidden" name="_subject" value="Speaking inquiry from erinfletcher.com" />
-        {fields.map(([id, label, req, type]) => (
-          <p>
-            <label for={'sp-' + id}>{label} {req && <span class="req">(required)</span>}</label>
-            <input id={'sp-' + id} name={id} type={type} required={req} class="wide" />
-          </p>
-        ))}
-        <p>
-          <label for="sp-event">Event Date &amp; Information <span class="req">(required)</span></label>
-          <textarea id="sp-event" name="event" rows="6" required></textarea>
-        </p>
-        <p><button type="submit">Submit</button></p>
-      </form>
+      <p>To ask about an event, reach out on Instagram at <a href={site.instagram.url}>@{site.instagram.handle}</a>.</p>
     </div>
   </article>
 </Base>
