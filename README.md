@@ -53,4 +53,4 @@ The home page shows a grid of recent posts whenever `src/data/instagram.json` ha
 
 `.github/workflows/deploy.yml` builds and publishes on every push to `main`. In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-Before the domain moves, the site is at `https://edufletch.github.io/erinfletcherdotcom/`. After erinfletcher.com points to GitHub Pages, add a repository variable `CUSTOM_DOMAIN` = `true` (**Settings → Secrets and variables → Actions → Variables**) and set the custom domain under **Settings → Pages**.
+The workflow asks Pages where the site lives, so it builds for `https://edufletch.github.io/erinfletcherdotcom/` until the custom domain is set under **Settings → Pages**, and for `https://erinfletcher.com/` after that. No other change is needed.
