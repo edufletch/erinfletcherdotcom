@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PostBody from '../components/PostBody.astro';
+import { getPosts } from '../lib/util.js';
+const posts = getPosts();
+---
+<Base title="Blog">
+  {posts.map((p) => <PostBody post={p} linkTitle />)}
+</Base>

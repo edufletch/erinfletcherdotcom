@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import site from '../data/site.json';
+import instagram from '../data/instagram.json';
+import { img, url } from '../lib/util.js';
+const hero = img('home');
+const topPosts = [
+  { title: 'Why I Write', href: '/2022/08/08/why-i-write/' },
+  { title: 'Faith', href: '/2022/08/09/faith/' },
+  { title: 'Recommendations as a Cross-Cultural Adoptee (coming soon)' },
+];
+const ig = instagram.posts.slice(0, 6);
+---
+<Base sidebar={false} image={hero.src}>
+  <section class="welcome">
+    <img class="welcome-photo" src={hero.src} alt={hero.alt} width="535" height="584" />
+    <div class="welcome-text">
+      <h1>Welcome</h1>
+      <p>I’m so glad you are here. This is a place to find words of encouragement and support, especially in navigating through adoption and cultural identity, grief, parenting, and following God. I am a wife and mom to five children, passionate about sharing life with a perspective of hope.</p>
+      <p>Whether you stay a while or briefly scroll around, I hope we can connect somehow if any of those topics are on your heart too. Join the newsletter, find me on Instagram, or just drop me an email – it’s always so special to find another on the journey.</p>
+    </div>
+  </section>
+
+  <NewsletterForm />
+
+  {ig.length > 0 ? (
+    <section class="ig-feed">
+      <h2 class="widget-title">- Latest on Instagram -</h2>
+      <ul>
+        {ig.map((p) => (
+          <li><a href={p.url}><img src={p.image} alt={p.caption ? p.caption.slice(0, 120) : 'Instagram post'} loading="lazy" /></a></li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+
+  <div class="ig-connect">
+    <a class="ig-circle" href={site.instagram.url} aria-label="Instagram"><InstagramIcon size={18} /></a>
+    <p><a href={site.instagram.url}>Connect on Instagram</a></p>
+  </div>
+
+  <div class="home-widgets">
+    <section class="widget">
+      <h2 class="widget-title">- Resources -</h2>
+      <img src={img('resources').src} alt={img('resources').alt} loading="lazy" />
+      <p>Coming soon!</p>
+    </section>
+    <section class="widget">
+      <h2 class="widget-title">- Printables -</h2>
+      <img src={img('printables').src} alt={img('printables').alt} loading="lazy" />
+      <p>See if any of these free pdfs will help you out in planning so no one has to reinvent the wheel. Links coming soon.</p>
+    </section>
+    <section class="widget">
+      <h2 class="widget-title">- Top Posts -</h2>
+      <img src={img('topPosts').src} alt={img('topPosts').alt} loading="lazy" />
+      <p>If you were to only read three posts from me, this is what I would choose.</p>
+      <ul class="bullets">
+        {topPosts.map((t) => <li>{t.href ? <a href={url(t.href)}>{t.title}</a> : t.title}</li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+---
+import { getPosts, url } from '../lib/util.js';
+const posts = getPosts();
+---
+<aside class="sidebar">
+  <form class="search-form" action={url('/search/')} method="get" role="search">
+    <label for="side-search">Search</label>
+    <div class="row">
+      <input id="side-search" type="search" name="q" />
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <ul class="link-list">
+    {posts.map((p) => <li><a href={url(p.href)}>{p.title}</a></li>)}
+  </ul>
+</aside>

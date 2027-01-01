@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostBody from '../../../components/PostBody.astro';
+import { getPosts, getArchives } from '../../../lib/util.js';
+
+export function getStaticPaths() {
+  return getArchives(getPosts()).map((a) => ({ params: { year: a.year, month: a.month }, props: { archive: a } }));
+}
+const { archive } = Astro.props;
+---
+<Base title={archive.label}>
+  <header class="archive-header"><h1 class="entry-title">Month: {archive.label}</h1></header>
+  {archive.posts.map((p) => <PostBody post={p} linkTitle />)}
+</Base>

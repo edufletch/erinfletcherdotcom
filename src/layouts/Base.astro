@@ -1,0 +1,108 @@
+---
+import '@fontsource/oswald/latin-300.css';
+import '@fontsource/oswald/latin-400.css';
+import '@fontsource/source-sans-3/latin-300.css';
+import '@fontsource/source-sans-3/latin-300-italic.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/source-sans-3/latin-700.css';
+import '@fontsource/libre-baskerville/latin-400-italic.css';
+import '../styles/site.css';
+import site from '../data/site.json';
+import { getPosts, getArchives, url } from '../lib/util.js';
+import Sidebar from '../components/Sidebar.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import PendingForms from '../components/PendingForms.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+
+const { title, description = site.description, sidebar = true, image } = Astro.props;
+const fullTitle = title ? `${title} – ${site.title}` : site.title;
+const posts = getPosts();
+const archives = getArchives(posts);
+const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isCurrent = (href) => (href === '/' ? here === '/' : here.startsWith(href));
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://erinfletcher.com');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, canonical).href} />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="page">
+      <a class="skip-link sr-only" href="#content">Skip to content</a>
+      <header class="site-header">
+        <p class="site-title"><a href={url('/')}>{site.title}</a></p>
+      </header>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          {site.nav.map((n) => (
+            <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div id="content" class:list={['site-content', { 'has-sidebar': sidebar }]}>
+        <main class="main"><slot /></main>
+        {sidebar && <Sidebar />}
+      </div>
+
+      <div class="footer-widgets">
+        <div class="col">
+          <section class="widget">
+            <h3 class="widget-title">- Search -</h3>
+            <form action={url('/search/')} method="get" role="search">
+              <label class="sr-only" for="foot-search">Search for:</label>
+              <input id="foot-search" type="search" name="q" placeholder="Search …" />
+            </form>
+          </section>
+          <section class="widget">
+            <h3 class="widget-title">- Navigation -</h3>
+            <ul class="link-list">
+              {site.nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+            </ul>
+          </section>
+        </div>
+        <div class="col">
+          <section class="widget">
+            <h3 class="widget-title">- Recent Posts -</h3>
+            <ul class="link-list">
+              {posts.slice(0, 5).map((p) => <li><a href={url(p.href)}>{p.title}</a></li>)}
+            </ul>
+          </section>
+          <section class="widget">
+            <h3 class="widget-title">- Archives -</h3>
+            <ul class="link-list">
+              {archives.map((a) => <li><a href={url(a.href)}>{a.label}</a></li>)}
+            </ul>
+          </section>
+        </div>
+        <div class="col">
+          <section class="widget">
+            <NewsletterForm dark />
+          </section>
+          <section class="widget">
+            <h3 class="widget-title">- The Newsletter: A Review for You -</h3>
+            <p>{site.newsletterBlurb}</p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <ul class="social">
+          <li><a href={site.instagram.url} aria-label="Instagram"><InstagramIcon size={16} /></a></li>
+        </ul>
+        <p class="copyright">© {new Date().getFullYear()} {site.title}</p>
+      </footer>
+    </div>
+    <PendingForms />
+  </body>
+</html>

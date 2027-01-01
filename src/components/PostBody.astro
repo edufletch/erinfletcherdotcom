@@ -1,0 +1,12 @@
+---
+import { url, formatDate } from '../lib/util.js';
+const { post, linkTitle = false } = Astro.props;
+const { Content } = post;
+---
+<article class="entry post">
+  <h1 class="entry-title">{linkTitle ? <a href={url(post.href)}>{post.title}</a> : post.title}</h1>
+  <div class="entry-body">
+    <div class="entry-meta"><a href={url(post.href)}><time datetime={post.date}>{formatDate(post.date)}</time></a></div>
+    <div class="entry-content"><Content /></div>
+  </div>
+</article>

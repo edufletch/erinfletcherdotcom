@@ -1,0 +1,17 @@
+{
+  "name": "erinfletcherdotcom",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/libre-baskerville": "^6.0.2",
+    "@fontsource/oswald": "^6.0.2",
+    "@fontsource/source-sans-3": "^6.0.2",
+    "astro": "^7.5.8"
+  }
+}

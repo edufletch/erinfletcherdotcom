@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PostBody from '../../../../components/PostBody.astro';
+import { getPosts, url } from '../../../../lib/util.js';
+
+export function getStaticPaths() {
+  const posts = getPosts();
+  return posts.map((post, i) => ({
+    params: { year: post.year, month: post.month, day: post.day, slug: post.slug },
+    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
+  }));
+}
+const { post, newer, older } = Astro.props;
+---
+<Base title={post.title}>
+  <PostBody post={post} />
+  <nav class="post-nav" aria-label="Post navigation">
+    <div>{older && <a href={url(older.href)}>← {older.title}</a>}</div>
+    <div>{newer && <a href={url(newer.href)}>{newer.title} →</a>}</div>
+  </nav>
+</Base>

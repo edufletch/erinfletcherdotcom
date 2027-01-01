@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util.js';
+---
+<Base title="Page not found">
+  <article class="entry">
+    <h1 class="entry-title">Oops! That page can’t be found.</h1>
+    <div class="entry-content">
+      <p>Try the <a href={url('/blog/')}>Writing</a> page or search above.</p>
+    </div>
+  </article>
+</Base>
